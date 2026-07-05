@@ -108,6 +108,51 @@ Write this into the Acknowledgements of `paper.md` (not a separate "AI Statement
 
 ---
 
+## The fast path — drop a prebuilt `AGENTS.md` in your repo
+
+Rather than teaching your AI assistant the rules above one conversation at a time, you can hand it a compact instruction file that captures all of this — and then the assistant will follow those rules automatically for the duration of your project.
+
+We ship one with this handbook, [`templates/AGENTS.md`](https://github.com/buckai-observatory/buckai-open-source-handbook/blob/main/templates/AGENTS.md). It:
+
+- Tells the assistant that the [BuckAI Open-Source Handbook](../index.qmd) is the authoritative reference.
+- Links every step (repo hygiene, Zenodo DOI, PyPI, Docker, `paper.md`, JOSS form) to the specific chapter.
+- Bakes in the "MUST NOT" list (`Co-Authored-By` trailers, marketing language, unauthorised force-pushes, pasted credentials, fabricated APIs).
+- Bakes in the "SHOULD" list (ask before destructive operations, explain trade-offs, verify names, use inline math for Unicode, commit-message quality).
+- Has a customisation section at the bottom for project-specific notes.
+
+### How to install it
+
+From the root of *your* project repo (not the handbook repo):
+
+```bash
+# 1. Download the template
+curl -O https://raw.githubusercontent.com/buckai-observatory/buckai-open-source-handbook/main/templates/AGENTS.md
+
+# 2. Give your specific assistant the filename it expects
+cp AGENTS.md CLAUDE.md            # Claude Code
+mkdir -p .cursor/rules && cp AGENTS.md .cursor/rules/00-open-source-handbook.md   # Cursor
+cp AGENTS.md .windsurfrules       # Windsurf
+# OpenAI Codex CLI reads AGENTS.md natively — nothing to do
+# Gemini CLI: cp AGENTS.md GEMINI.md
+
+# 3. Edit the bottom section of the file to add your project-specific state
+# (author list, ORCIDs, data-access notes, domain conventions, etc.)
+
+# 4. Commit both AGENTS.md and the tool-specific rename to your repo
+git add AGENTS.md CLAUDE.md
+git commit -m "Add AI-assistant instruction file from BuckAI Open-Source Handbook"
+```
+
+Now open your project in your favourite agentic assistant. From the first message, it knows the rules, knows where to look up the handbook chapters, and knows *not* to attribute itself as a co-author on your commits. You can then focus on the substance: "let's set up `pyproject.toml`" or "let's draft `paper.md`" — and skip re-teaching etiquette every session.
+
+::: {.callout-note}
+### The template is deliberately conservative
+
+`AGENTS.md` errs on the side of "ask the user before doing anything with real consequences." If you find your assistant is being *too* deferential — asking permission for every trivial edit — trim the MUST-ASK-FIRST list in your project's copy of the file. What ships in the template is the safe default; your project can loosen it.
+:::
+
+---
+
 ## Checklist
 
 - [ ] AI-disclosure sentence(s) in `paper.md` Acknowledgements meeting JOSS's three items

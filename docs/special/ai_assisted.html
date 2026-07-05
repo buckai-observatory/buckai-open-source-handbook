@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -429,6 +464,10 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#the-joss-disclosure-requirements-exact-wording" id="toc-the-joss-disclosure-requirements-exact-wording" class="nav-link" data-scroll-target="#the-joss-disclosure-requirements-exact-wording">The JOSS disclosure requirements, exact wording</a></li>
   <li><a href="#things-to-avoid" id="toc-things-to-avoid" class="nav-link" data-scroll-target="#things-to-avoid">Things to avoid</a></li>
+  <li><a href="#the-fast-path-drop-a-prebuilt-agents.md-in-your-repo" id="toc-the-fast-path-drop-a-prebuilt-agents.md-in-your-repo" class="nav-link" data-scroll-target="#the-fast-path-drop-a-prebuilt-agents.md-in-your-repo">The fast path — drop a prebuilt <code>AGENTS.md</code> in your repo</a>
+  <ul class="collapse">
+  <li><a href="#how-to-install-it" id="toc-how-to-install-it" class="nav-link" data-scroll-target="#how-to-install-it">How to install it</a></li>
+  </ul></li>
   <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist">Checklist</a></li>
   </ul></li>
   </ul>
@@ -551,6 +590,53 @@ validated every AI-generated artefact before commit.</code></pre>
 <li><strong>Skipping code review by other humans.</strong> Even one advisor / labmate / collaborator reviewing a PR provides more oversight than 100 hours of AI assistance.</li>
 </ul>
 <hr>
+</section>
+<section id="the-fast-path-drop-a-prebuilt-agents.md-in-your-repo" class="level2">
+<h2 class="anchored" data-anchor-id="the-fast-path-drop-a-prebuilt-agents.md-in-your-repo">The fast path — drop a prebuilt <code>AGENTS.md</code> in your repo</h2>
+<p>Rather than teaching your AI assistant the rules above one conversation at a time, you can hand it a compact instruction file that captures all of this — and then the assistant will follow those rules automatically for the duration of your project.</p>
+<p>We ship one with this handbook, <a href="https://github.com/buckai-observatory/buckai-open-source-handbook/blob/main/templates/AGENTS.md"><code>templates/AGENTS.md</code></a>. It:</p>
+<ul>
+<li>Tells the assistant that the <a href="../index.html">BuckAI Open-Source Handbook</a> is the authoritative reference.</li>
+<li>Links every step (repo hygiene, Zenodo DOI, PyPI, Docker, <code>paper.md</code>, JOSS form) to the specific chapter.</li>
+<li>Bakes in the “MUST NOT” list (<code>Co-Authored-By</code> trailers, marketing language, unauthorised force-pushes, pasted credentials, fabricated APIs).</li>
+<li>Bakes in the “SHOULD” list (ask before destructive operations, explain trade-offs, verify names, use inline math for Unicode, commit-message quality).</li>
+<li>Has a customisation section at the bottom for project-specific notes.</li>
+</ul>
+<section id="how-to-install-it" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-install-it">How to install it</h3>
+<p>From the root of <em>your</em> project repo (not the handbook repo):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Download the template</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-O</span> https://raw.githubusercontent.com/buckai-observatory/buckai-open-source-handbook/main/templates/AGENTS.md</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Give your specific assistant the filename it expects</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> AGENTS.md CLAUDE.md            <span class="co"># Claude Code</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .cursor/rules <span class="kw">&amp;&amp;</span> <span class="fu">cp</span> AGENTS.md .cursor/rules/00-open-source-handbook.md   <span class="co"># Cursor</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> AGENTS.md .windsurfrules       <span class="co"># Windsurf</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># OpenAI Codex CLI reads AGENTS.md natively — nothing to do</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Gemini CLI: cp AGENTS.md GEMINI.md</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Edit the bottom section of the file to add your project-specific state</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># (author list, ORCIDs, data-access notes, domain conventions, etc.)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Commit both AGENTS.md and the tool-specific rename to your repo</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add AGENTS.md CLAUDE.md</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add AI-assistant instruction file from BuckAI Open-Source Handbook"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now open your project in your favourite agentic assistant. From the first message, it knows the rules, knows where to look up the handbook chapters, and knows <em>not</em> to attribute itself as a co-author on your commits. You can then focus on the substance: “let’s set up <code>pyproject.toml</code>” or “let’s draft <code>paper.md</code>” — and skip re-teaching etiquette every session.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>The template is deliberately conservative
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>AGENTS.md</code> errs on the side of “ask the user before doing anything with real consequences.” If you find your assistant is being <em>too</em> deferential — asking permission for every trivial edit — trim the MUST-ASK-FIRST list in your project’s copy of the file. What ships in the template is the safe default; your project can loosen it.</p>
+</div>
+</div>
+<hr>
+</section>
 </section>
 <section id="checklist" class="level2">
 <h2 class="anchored" data-anchor-id="checklist">Checklist</h2>
