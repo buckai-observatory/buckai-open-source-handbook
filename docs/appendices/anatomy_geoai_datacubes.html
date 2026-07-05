@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A — Anatomy of a well-set-up repo – BuckAI Open-Source Handbook</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/common_pitfalls.html" rel="next">
+<link href="../special/checklist.html" rel="prev">
+<link href="../images/BuckAI_logo_transp.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4469d617958d98ac575a98bb526105ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-76856fad3469a9725597717dd028a81b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4469d617958d98ac575a98bb526105ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/anatomy_geoai_datacubes.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/anatomy_geoai_datacubes.html">Appendix A — Anatomy of a well-set-up repo</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/BuckAI_logo_transp.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/BuckAI_logo_transp.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuckAI Open-Source Handbook</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pitch/why_bother.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start here: Why bother?</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true"><i class="bi bi-book" role="img">
+</i> 
+ <span class="menu-text">The handbook — step by step</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/01_repo_hygiene.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 1 — Repo hygiene</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/02_zenodo_doi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 2 — Zenodo DOI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/03_pip_installable.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 3 — Make it pip-installable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/04_pypi_trusted_publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 4 — PyPI Trusted Publishing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/05_tests_and_ci.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 5 — Tests + CI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/06_docker_ghcr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 6 — Docker on GHCR</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/07_paper_md.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 7 — paper.md + paper.bib</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../steps/08_joss_submission.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 8 — JOSS submission walk-through</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true"><i class="bi bi-compass" role="img">
+</i> 
+ <span class="menu-text">Special topics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../special/data_not_open.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">When your data isn’t fully open</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../special/ai_assisted.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AI-assisted development, safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../special/checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week-by-week checklist</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true"><i class="bi bi-collection" role="img">
+</i> 
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/anatomy_geoai_datacubes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Appendix A — Anatomy of a well-set-up repo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/common_pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B — Common pitfalls</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#geoai-datacubes-a-walk-through-of-the-reference-implementation" id="toc-geoai-datacubes-a-walk-through-of-the-reference-implementation" class="nav-link active" data-scroll-target="#geoai-datacubes-a-walk-through-of-the-reference-implementation"><code>geoai-datacubes</code>: a walk-through of the reference implementation</a>
+  <ul class="collapse">
+  <li><a href="#top-level-anatomy" id="toc-top-level-anatomy" class="nav-link" data-scroll-target="#top-level-anatomy">Top-level anatomy</a></li>
+  <li><a href="#pyproject.toml-the-package-config" id="toc-pyproject.toml-the-package-config" class="nav-link" data-scroll-target="#pyproject.toml-the-package-config"><code>pyproject.toml</code> — the package config</a></li>
+  <li><a href="#manifest.in-trimming-the-sdist" id="toc-manifest.in-trimming-the-sdist" class="nav-link" data-scroll-target="#manifest.in-trimming-the-sdist"><code>MANIFEST.in</code> — trimming the sdist</a></li>
+  <li><a href="#github-actions-workflows" id="toc-github-actions-workflows" class="nav-link" data-scroll-target="#github-actions-workflows">GitHub Actions workflows</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
+  <li><a href="#paper.md-paper.bib" id="toc-paper.md-paper.bib" class="nav-link" data-scroll-target="#paper.md-paper.bib"><code>paper.md</code> + <code>paper.bib</code></a></li>
+  <li><a href="#citation.cff" id="toc-citation.cff" class="nav-link" data-scroll-target="#citation.cff"><code>CITATION.cff</code></a></li>
+  <li><a href="#notebooks" id="toc-notebooks" class="nav-link" data-scroll-target="#notebooks">Notebooks</a></li>
+  <li><a href="#docs" id="toc-docs" class="nav-link" data-scroll-target="#docs">Docs</a></li>
+  <li><a href="#what-you-should-copy-verbatim" id="toc-what-you-should-copy-verbatim" class="nav-link" data-scroll-target="#what-you-should-copy-verbatim">What you should copy verbatim</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appendices/anatomy_geoai_datacubes.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appendices/anatomy_geoai_datacubes.html">Appendix A — Anatomy of a well-set-up repo</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Appendix A — Anatomy of a well-set-up repo</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="geoai-datacubes-a-walk-through-of-the-reference-implementation" class="level1">
+<h1><code>geoai-datacubes</code>: a walk-through of the reference implementation</h1>
+<p>The BuckAI Observatory’s <a href="https://github.com/buckai-observatory/geoai-datacubes"><code>geoai-datacubes</code></a> went through every step of this handbook during its road to JOSS submission in July 2026. This appendix maps the concepts in each chapter to the actual files in that repo, so you can see a working example of every pattern.</p>
+<p>Use it as a template: fork the ideas, copy the config files, adapt for your project.</p>
+<hr>
+<section id="top-level-anatomy" class="level2">
+<h2 class="anchored" data-anchor-id="top-level-anatomy">Top-level anatomy</h2>
+<p>Files you’ll see when you land on the repo:</p>
+<pre class="text"><code>geoai-datacubes/
+├── README.md                    # ← ten-minute rule (Chapter 1)
+├── LICENSE                      # ← MIT (Chapter 1)
+├── CITATION.cff                 # ← how to cite (Chapter 1)
+├── CONTRIBUTORS.md              # ← who did what
+├── CONTRIBUTING.md              # ← how to contribute (JOSS requires this)
+├── CODE_OF_CONDUCT.md           # ← Contributor Covenant v2.1 (JOSS requires this)
+├── CHANGELOG.md                 # ← version history with rationale
+├── pyproject.toml               # ← package metadata + extras (Chapter 3)
+├── MANIFEST.in                  # ← sdist trim list (Chapter 3)
+├── Dockerfile                   # ← reproducible env (Chapter 6)
+├── .env.example                 # ← the config file, sanitised
+├── .gitignore                   # ← secrets, data, checkpoints (Chapter 1)
+├── .gitattributes               # ← linguist-documentation for notebooks
+├── paper.md                     # ← JOSS paper (Chapter 7)
+├── paper.bib                    # ← JOSS references (Chapter 7)
+├── geoai_datacubes/             # ← the Python package itself
+├── tests/                       # ← 89 pytest tests (Chapter 5)
+├── smoke-tests/                 # ← SLURM-or-bash integration tests
+├── slurm_examples/              # ← HPC job templates
+├── notebooks/                   # ← 4 Colab-ready pedagogical notebooks
+├── docs/                        # ← install + providers + fusion + JOSS quickstart
+├── .github/workflows/           # ← tests + publish + docker + draft-pdf
+└── ...</code></pre>
+<p>Every one of these files exists because it earned its place. If you’re starting fresh, this list is a good target.</p>
+<hr>
+</section>
+<section id="pyproject.toml-the-package-config" class="level2">
+<h2 class="anchored" data-anchor-id="pyproject.toml-the-package-config"><code>pyproject.toml</code> — the package config</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/blob/main/pyproject.toml">View the file →</a></p>
+<p>Highlights worth copying:</p>
+<ul>
+<li><code>dynamic = ["version"]</code> + <code>[tool.setuptools_scm]</code> — version derived from git tags.</li>
+<li><strong>Four named optional-dependency extras</strong> (<code>ml</code>, <code>geoai</code>, <code>notebooks</code>, <code>planet</code>, <code>all</code>) that split the heavy dependencies (torch, ultralytics, geoai-py) into opt-in slices.</li>
+<li><strong><code>[project.urls]</code></strong> pointing at Homepage, Documentation, and Issues — GitHub uses these on the PyPI page.</li>
+<li><strong>Classifiers</strong> set to <code>Development Status :: 4 - Beta</code> and <code>Topic :: Scientific/Engineering :: Atmospheric Science, GIS, Physics</code>.</li>
+</ul>
+<hr>
+</section>
+<section id="manifest.in-trimming-the-sdist" class="level2">
+<h2 class="anchored" data-anchor-id="manifest.in-trimming-the-sdist"><code>MANIFEST.in</code> — trimming the sdist</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/blob/main/MANIFEST.in">View the file →</a></p>
+<p>Trims 200+ MB of notebooks, sample outputs, and cached checkpoints out of the source distribution. Result: the sdist on PyPI is ~500 KB.</p>
+<hr>
+</section>
+<section id="github-actions-workflows" class="level2">
+<h2 class="anchored" data-anchor-id="github-actions-workflows">GitHub Actions workflows</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/tree/main/.github/workflows"><code>.github/workflows/</code></a> — four workflows:</p>
+<ul>
+<li><strong><code>tests.yml</code></strong> — matrix (Ubuntu × 3 Python versions) on every push and PR. Covers ~85% of the package via 89 tests.</li>
+<li><strong><code>publish.yml</code></strong> — OIDC Trusted Publishing to PyPI on <code>release: published</code> events. Requires approval on the <code>pypi</code> environment.</li>
+<li><strong><code>docker.yml</code></strong> — builds + pushes the GHCR image on every tag. Semantic-version tag scheme <code>:0.1.0</code>, <code>:0.1</code>, <code>:latest</code>.</li>
+<li><strong><code>draft-pdf.yml</code></strong> — uses <code>openjournals/openjournals-draft-action@master</code> to compile <code>paper.md</code> via the Inara/pandoc pipeline. Uploads <code>paper.pdf</code> as a workflow artifact.</li>
+</ul>
+<hr>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/tree/main/tests"><code>tests/</code></a> — 89 tests. Roughly:</p>
+<ul>
+<li>Fusion pipeline tests (the scientific-correctness backbone).</li>
+<li>Mission-registry configuration tests (does each mission profile validate?).</li>
+<li>Band-normalisation dispatch tests (does each <code>kind</code> map to the right recipe?).</li>
+<li>Tile-splitting + NaN-handling tests.</li>
+<li>Reader/writer tests for GeoTIFF and Zarr paths.</li>
+</ul>
+<p>Not every function has a test. Every function that would silently produce wrong scientific results <em>does</em> have a test.</p>
+<hr>
+</section>
+<section id="paper.md-paper.bib" class="level2">
+<h2 class="anchored" data-anchor-id="paper.md-paper.bib"><code>paper.md</code> + <code>paper.bib</code></h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/blob/main/paper.md"><code>paper.md</code></a> is the JOSS paper. It’s 982 words at submission (Jan 2026 policy soft cap: 1000). It cites 16 references, all present in <a href="https://github.com/buckai-observatory/geoai-datacubes/blob/main/paper.bib"><code>paper.bib</code></a>, none dangling.</p>
+<p>Structure worth borrowing:</p>
+<ol type="1">
+<li>YAML front matter — five authors, three affiliations, ORCIDs.</li>
+<li>Summary — 250 words, all 26 supported missions cited inline for each mission’s canonical reference.</li>
+<li>Statement of need — 300 words, three numbered architectural decisions.</li>
+<li>Research applications — 70 words, three papers citing the software as evidence of use.</li>
+<li>Relationship to related tooling — one paragraph, honest, tight.</li>
+<li>Other related tooling — one paragraph naming pystac, rasterio, xarray, torchgeo.</li>
+<li>Acknowledgements — three sentences on funding, one sentence on AI-assistance disclosure.</li>
+<li><code># References</code> — blank body, pandoc fills it in.</li>
+</ol>
+<hr>
+</section>
+<section id="citation.cff" class="level2">
+<h2 class="anchored" data-anchor-id="citation.cff"><code>CITATION.cff</code></h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/blob/main/CITATION.cff"><code>CITATION.cff</code></a> has all five authors, ORCIDs where available, both <strong>concept</strong> and <strong>version</strong> DOIs listed as <code>identifiers:</code>, and a <code>preferred-citation:</code> block ready for the JOSS paper DOI once accepted.</p>
+<hr>
+</section>
+<section id="notebooks" class="level2">
+<h2 class="anchored" data-anchor-id="notebooks">Notebooks</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/tree/main/notebooks"><code>notebooks/</code></a> — four Colab-ready notebooks with self-bootstrapping install cells:</p>
+<ul>
+<li><code>00_geoai_datacubes_tour.ipynb</code> — the multi-mission tour.</li>
+<li><code>01_classification.ipynb</code> — LULC classification with pretrained weights bundled.</li>
+<li><code>02_building_detection.ipynb</code> — in-development scaffold, marked WIP at the top.</li>
+<li><code>03_with_opengeos_geoai.ipynb</code> — integration demo with <code>opengeos/geoai</code>.</li>
+</ul>
+<p>The first cell in each notebook does <code>!pip install geoai-datacubes</code> (from PyPI) so a fresh Colab runtime works without cloning the repo.</p>
+<p>Note: JOSS explicitly says notebooks are <em>not</em> the core software artifact — the <em>package</em> is. Notebooks are pedagogical entry points and demos. Structure your repo so the package works standalone; the notebooks are the sales pitch.</p>
+<hr>
+</section>
+<section id="docs" class="level2">
+<h2 class="anchored" data-anchor-id="docs">Docs</h2>
+<p><a href="https://github.com/buckai-observatory/geoai-datacubes/tree/main/docs"><code>docs/</code></a> — topic-specific reference pages spun out of what would otherwise be a 50 KB README:</p>
+<ul>
+<li><code>install.md</code> — install + first-run recipe</li>
+<li><code>providers.md</code> — provider trade-offs and switching</li>
+<li><code>fusion.md</code> — multi-mission fusion</li>
+<li><code>configuration.md</code> — parameter tables</li>
+<li><code>credentials.md</code> — Sentinel Hub + Planet setup</li>
+<li><code>data_layers.md</code> — 26-mission band / range / normalisation reference</li>
+<li><code>adding_a_mission.md</code> — how to wire a new mission profile</li>
+<li><code>HPC_QUICKSTART.md</code> — cluster-side install + SLURM training</li>
+</ul>
+<p>Split your README when it hits ~50 KB. A wall of Markdown on the front page is worse than a short README that links out to specific pages.</p>
+<hr>
+</section>
+<section id="what-you-should-copy-verbatim" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-should-copy-verbatim">What you should copy verbatim</h2>
+<p>Reasonable things to fork from <code>geoai-datacubes</code> and adapt:</p>
+<ul>
+<li><code>pyproject.toml</code> structure and the extras split.</li>
+<li><code>.gitignore</code> list.</li>
+<li><code>MANIFEST.in</code> structure.</li>
+<li><code>Dockerfile</code> micromamba pattern.</li>
+<li>All four <code>.github/workflows/</code> files.</li>
+<li><code>CONTRIBUTING.md</code> (which is itself derived from <code>numpy</code>/<code>scipy</code> patterns).</li>
+<li><code>CODE_OF_CONDUCT.md</code> (Contributor Covenant v2.1 verbatim).</li>
+<li><code>paper.md</code> YAML front matter format.</li>
+</ul>
+<p>Adapt-not-copy: the actual code, the mission-registry design, the domain-specific documentation.</p>
+<p>Do <strong>not</strong> copy: the specific mission list, band metadata, or scientific choices — those are <code>geoai-datacubes</code>-specific and won’t apply to your project.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../special/checklist.html" class="pagination-link" aria-label="Week-by-week checklist">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Week-by-week checklist</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/common_pitfalls.html" class="pagination-link" aria-label="Appendix B — Common pitfalls">
+        <span class="nav-page-text">Appendix B — Common pitfalls</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

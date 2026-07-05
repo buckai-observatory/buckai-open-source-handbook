@@ -1,0 +1,137 @@
+---
+title: "BuckAI Open-Source Handbook"
+toc: false
+---
+
+```{=html}
+<style>
+/* Hide the auto-generated title block on the landing page — the banner below serves as the visible title */
+#title-block-header { display: none; }
+</style>
+```
+
+{{< include banner.qmd >}}
+
+::: {.callout-tip icon=false}
+### 👋 Not sure if this applies to you?
+
+**Start with [Why bother?](pitch/why_bother.qmd)** — a plain-English explanation of what you get out of publishing your research code, structured as three levels of increasing effort and reward. Level 0 (Zenodo DOI) is a 30-minute investment that turns your code into a *citable, Google-Scholar-indexed* artifact. Levels 1 and 2 are optional and layered on top.
+:::
+
+## What this handbook is
+
+A practical, opinionated walk-through for turning working research code into a **citable, installable, peer-reviewed open-source package**. Written by the [BuckAI Observatory](https://buckai-observatory.org) at Ohio State University for its students, postdocs, and collaborators — but useful for anyone with a research script they'd like to see out in the world.
+
+It takes you from *"my code works on my laptop and I paste it into emails when someone asks"* to *"my code is `pip install`-able, has a DOI I can cite, runs in a public Docker container, and has a peer-reviewed paper attached to it in Google Scholar."*
+
+The handbook is **opinionated** about workflows that work in practice, and warns about the ones that look fine but cost you a week when they break (accidentally committing credentials, name-squatting on PyPI, `Co-Authored-By` trailers you can't easily undo, etc.).
+
+## Browse by topic
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-fingerprint"></i> &nbsp;Level 0 — Citable</h4>
+
+Give your code a **permanent DOI** so people can cite it in papers, grant applications, and CVs — even a decade from now, even if the repo moves.
+
+- [Why bother?](pitch/why_bother.qmd) — the three-levels pitch
+- [Repo hygiene](steps/01_repo_hygiene.qmd) — LICENSE, README, tests folder
+- [Zenodo DOI](steps/02_zenodo_doi.qmd) — 30-minute wiring, concept vs version DOIs
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-box-seam"></i> &nbsp;Level 1 — Installable</h4>
+
+Let a stranger `pip install yourthing` and reproduce your results — without cloning your repo, without emailing you for help.
+
+- [Make it pip-installable](steps/03_pip_installable.qmd) — pyproject.toml + setuptools_scm
+- [PyPI Trusted Publishing](steps/04_pypi_trusted_publishing.qmd) — OIDC, no API tokens
+- [Tests + CI](steps/05_tests_and_ci.qmd) — the minimum viable pytest matrix
+- [Docker / GHCR](steps/06_docker_ghcr.qmd) — a one-command reproduction environment
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-journal-check"></i> &nbsp;Level 2 — Peer-reviewed</h4>
+
+A [JOSS](https://joss.theoj.org) publication is indexed by **Google Scholar and Scopus**, gets a proper DOI and citation string, and appears on your CV like any other peer-reviewed paper.
+
+- [paper.md + paper.bib](steps/07_paper_md.qmd) — the JOSS format explained
+- [JOSS submission walk-through](steps/08_joss_submission.qmd) — the online form, field by field
+
+:::
+:::
+:::
+
+:::
+
+## Special topics
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-lock"></i> &nbsp;Data not fully open?</h4>
+
+Your training data is under a licence, embargoed, or genuinely private (medical records, commercial LIDAR, restricted satellite imagery)?
+
+[When your data isn't fully open](special/data_not_open.qmd) — three practical strategies with worked examples.
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-robot"></i> &nbsp;Using AI assistants</h4>
+
+Claude Code, GitHub Copilot, or ChatGPT wrote a lot of your codebase. Is that a problem for JOSS? What do you need to disclose?
+
+[AI-assisted development, safely](special/ai_assisted.qmd) — usage patterns, JOSS disclosure requirements, what to keep out of git history.
+
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+<h4 style="margin-top:0;"><i class="bi bi-check2-square"></i> &nbsp;Week-by-week checklist</h4>
+
+A copyable timeline for the ambitious version of this journey — DOI, PyPI, Docker, JOSS all within a month.
+
+[Checklist + timeline](special/checklist.qmd) — the ordered list of concrete steps.
+
+:::
+:::
+:::
+
+:::
+
+## Appendices
+
+- [**Anatomy of a well-set-up repo**](appendices/anatomy_geoai_datacubes.qmd) — a walk-through of `geoai-datacubes`, the BuckAI reference implementation, with links to the actual files you'd copy patterns from.
+- [**Common pitfalls**](appendices/common_pitfalls.qmd) — the mistakes that cost the most time to undo: accidentally committing an API key, choosing a PyPI name someone will fight you for, GitHub's Contributors-widget cache, and others.
+
+## About this handbook
+
+Built by the [BuckAI Observatory](https://buckai-observatory.org) at The Ohio State University. Companion resources:
+
+- 🖥️ [**BuckAI HPC Handbook**](https://buckai-observatory.github.io/buckai-hpc-handbook/) — using OSU's Unity HPC cluster.
+- 🛰️ [**`geoai-datacubes`**](https://github.com/buckai-observatory/geoai-datacubes) — the reference implementation this handbook draws its examples from.
+
+Suggestions, corrections, and pull requests are welcome — file an issue in the [handbook repo](https://github.com/buckai-observatory/buckai-open-source-handbook).

@@ -1,0 +1,52 @@
+
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "BuckAI Open-Source Handbook"
+  favicon: images/BuckAI_logo_transp.png
+
+  page-navigation: true
+
+  sidebar:
+    style: "docked"
+    search: true
+    logo: images/BuckAI_logo_transp.png
+    contents:
+      - index.qmd
+      - text: "Start here: Why bother?"
+        href: pitch/why_bother.qmd
+      - section: "The handbook — step by step"
+        icon: "book"
+        contents:
+          - steps/01_repo_hygiene.qmd
+          - steps/02_zenodo_doi.qmd
+          - steps/03_pip_installable.qmd
+          - steps/04_pypi_trusted_publishing.qmd
+          - steps/05_tests_and_ci.qmd
+          - steps/06_docker_ghcr.qmd
+          - steps/07_paper_md.qmd
+          - steps/08_joss_submission.qmd
+      - section: "Special topics"
+        icon: "compass"
+        contents:
+          - special/data_not_open.qmd
+          - special/ai_assisted.qmd
+          - special/checklist.qmd
+      - section: "Appendices"
+        icon: "collection"
+        contents:
+          - appendices/anatomy_geoai_datacubes.qmd
+          - appendices/common_pitfalls.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toggle: true
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    css: styles.css

@@ -1,0 +1,9 @@
+```{=html}
+<div class="bah-hero" style="display:flex; align-items:center; gap:28px; padding:28px 0; border-bottom: 3px solid #bb0000; margin-bottom: 36px; flex-wrap:wrap;">
+<img src="images/BuckAI_logo_transp.png" alt="BuckAI Observatory Logo" height="115" style="flex-shrink:0;">
+<div style="flex:1; min-width:280px;">
+<div style="font-size:2.4rem; font-weight:700; line-height:1.1;">BuckAI Open-Source Handbook</div>
+<div style="font-size:1.05rem; opacity:0.75; margin-top:10px; line-height:1.45;">Turn your research code into a citable, installable, peer-reviewed open-source package. Zenodo DOI in 30 minutes, PyPI + Docker in a couple of days, a JOSS paper in a few weeks. A practical, opinionated walk-through from the BuckAI Observatory.</div>
+</div>
+</div>
+```
