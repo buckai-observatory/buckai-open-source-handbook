@@ -20,7 +20,7 @@ Move the researcher's code through three optional levels. Ask which level they'r
 
 1. **Level 0 — Zenodo DOI** (~30 min): repo hygiene + `LICENSE` + `README.md` + `CITATION.cff` + tagged GitHub Release. Zenodo mints a citable DOI. A complete stopping point.
 2. **Level 1 — pip install + Docker** (~1-2 days): `pyproject.toml` with `setuptools_scm`, PyPI OIDC Trusted Publishing, `pytest` + GitHub Actions CI, Docker image on GHCR. Strangers can install and run.
-3. **Level 2 — JOSS peer-reviewed paper** (~2-4 weeks): `paper.md` + `paper.bib`, submit at <https://joss.theoj.org/papers/new>. Indexed by Scopus + Google Scholar.
+3. **Level 2 — JOSS peer-reviewed paper** (~2-4 weeks): `paper.md` + `paper.bib`, submit at <https://joss.theoj.org/papers/new>. Indexed by Google Scholar; has a Crossref DOI. (Note: not indexed by Scopus or Web of Science.)
 
 Each level is a valid stopping point. Do not push a user toward Level 2 if their project only needs Level 0.
 

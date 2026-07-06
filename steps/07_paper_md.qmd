@@ -6,7 +6,7 @@ title: "Step 7 — paper.md + paper.bib"
 
 The [Journal of Open Source Software](https://joss.theoj.org) is a peer-reviewed venue whose "paper" is a **~1000-word Markdown file** stored at the top of your GitHub repo. That file, plus a BibTeX file with your references, is your submission. There is no LaTeX to fight, no journal template to download, no page-charge invoice.
 
-The paper is not the primary thing reviewers evaluate — the *software* is. Their code review is on GitHub, in the open. But the paper is what shows up on Google Scholar and Scopus once published, and what your readers will cite. So it's worth writing well.
+The paper is not the primary thing reviewers evaluate — the *software* is. Their code review is on GitHub, in the open. But the paper is what shows up in Google Scholar once published, and what your readers will cite. So it's worth writing well.
 
 This chapter walks through what belongs in `paper.md`, what belongs in `paper.bib`, and how to keep both under JOSS's word-count guidance.
 

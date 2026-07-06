@@ -53,8 +53,8 @@ The [**Journal of Open Source Software (JOSS)**](https://joss.theoj.org) is a pe
 
 A JOSS publication is:
 
-- **Indexed by Google Scholar and Scopus** — so it counts in citation counters and shows up in institutional research databases.
-- **Given a proper DOI and citation string** — formatted like a normal journal paper.
+- **Indexed by Google Scholar** — so it counts in citation counters and shows up next to conventional papers in citation searches. JOSS is *not* currently indexed by Scopus or Web of Science; if your institution counts publications only through those databases, factor that in.
+- **Given a Crossref-registered DOI and citation string** — formatted like a normal journal paper.
 - **Peer-reviewed** — appears on your CV like any other peer-reviewed publication.
 
 JOSS reviewers evaluate three things: (1) does the software solve a real research problem well, (2) is it usable by someone who is not the author, and (3) is the paper itself readable and honest about scope and limitations. The scope-and-significance bar was recently updated (January 2026) to emphasise *research impact and open-source software practices* over old proxies for effort like lines of code — meaning AI-assisted development is explicitly welcome, provided you disclose it and the software genuinely serves the research community.
